@@ -166,11 +166,26 @@ The fingerprint covers the topic folder's raw files, so changing a fact or setti
 
 ## 6. Decisions already made (don't reopen)
 
-- **Approval:**
-  - **Code changes:** for now the **owner** approves them. Later Dextr will. This is a switch, `DOSS_CODE_APPROVAL=owner|dextr` (`src/doss/policy.ts`), not hard-coded.
-  - **Settings, SOP, prompt and KB changes:** the owner's "yes" in chat is the approval. The change pauses for a second approval only if something's off: a test call failed after one automatic retry, or the diff goes beyond the confirmed plan.
+- **Three kinds of owner request:**
+  - **Content** (the words in the SOP, KB and prompt) and **configuration** (values of a feature that already exists, e.g. "pet limit 15 lb", "10% off for 3+ nights"): DOSS does these, with the owner's approval.
+  - **A feature** (a new ability: shared code plus a new generic setting type that any hotel can use, e.g. win-back texts): it is **not built for one owner**.
+    1. DOSS files a **feature request**: the hotel, the owner's words and a status. The rules wait in the SOP under "Not live yet", shown as "Requested from the Dextr team".
+    2. The Dextr team sees the requests grouped across hotels and builds one generic feature. The coder subagent may write it, but **only in a Dextr session**, never an owner's.
+    3. **A Dextr engineer approves the code.**
+    4. DOSS then switches the feature on for each hotel that asked, with that hotel's values.
+  - The approver is a switch, `DOSS_CODE_APPROVAL=owner|dextr` (`src/doss/policy.ts`), **default `dextr`**.
+- **Approval of content and configuration changes:**
+  - The owner's "yes" in chat is the approval.
+  - The change pauses for a second approval only if something's off: a test call failed after one automatic retry, or the diff goes beyond the confirmed plan.
   - **Failing test calls block a change.** DOSS explains and offers a fix. No override.
-- **Code features** are built in parts, all run automatically, with a progress message after each part. Approval comes once, at the end.
+- **Fast path:** a simple change (one kind, a few edits) goes straight to one editor and one apply, aiming at under 20 seconds, with no planner. The full machinery is only for big changes.
+- **Building features (Dextr):** in parts, all run automatically, with a progress message after each part and Dextr's approval at the end.
+- **How content is built:**
+  - **SOPs are imported from the owner's own document** (Google Doc or PDF). DOSS splits it into topics, keeps the owner's wording, links each value to facts or settings, and puts what isn't supported under "Not live yet" or into a feature request. The owner confirms topic by topic.
+  - **KB lookup is by meaning** (semantic search), replacing the title list in Danny's prompt.
+  - **Danny's prompt is mostly generated** from settings, facts and the shared base. Hand-written `prompt.md` only for special behaviour.
+  - **The PMS layer stays in this repo for now** (our ResNexus client and the local Dextr PMS). Moving to Daisy, which owns the PMS interface at Dextr, comes later.
+- **Approach:** DOSS works like a compiler. The owner's SOP goes in; settings enforced in code, facts, KB answers and a generated prompt come out; checks and test calls prove it. It doesn't paste the SOP into the prompt, and it isn't a forms-only dashboard.
 - **Hotel layout and values:**
   - The SOP is the source of truth, with placeholders and no typed values.
   - Topic folders.
@@ -180,7 +195,6 @@ The fingerprint covers the topic folder's raw files, so changing a fact or setti
   - **One DOSS per hotel:** the same code, with each session bound to one hotel. Tools, memory, proposals, drafts and versions are keyed by hotel, and tools take the hotel from the session, never from model arguments.
   - **Hotel config stays local for now,** but behind a storage interface so a database can replace it later.
   - **Going live** means checks plus test calls, then live on the next call.
-  - Owners can edit their hotel's prompt freely through the prompt editor.
 - **Models** go directly to the Anthropic API with prompt caching (`AnthropicCacheProcessor`), not through a gateway. Current IDs: `anthropic/claude-opus-5-5` and `anthropic/claude-sonnet-5-5`.
 - **The UI is Mastra Studio for now.** A custom frontend comes last.
 - **What ResNexus can't do** (it only has an OTA connection):
@@ -233,16 +247,22 @@ Its unfinished draft `5b7b980f2fba` is kept in `.doss/drafts/`, which is git-ign
 
 The full plan, with phases, decisions and how to verify each phase, is in **`PLAN.md`** next to this file. In short:
 
-| Phase | What | Done when |
+| Step | What | Done when |
 |---|---|---|
-| 1 | Approval switch; DOSS becomes a supervisor; planner + four hotel editors (sop, settings, prompt, kb) that **propose** edits, and one atomic apply; researcher in the background | Built and live-checked; **fix `PHASE1-REVIEW.md` first** |
-| 2 | `change-hotel` Mastra workflow: editors propose → one `update_hotel` on a draft → checks → test calls → pause only if something's off → publish → summary. Plus **session bound to one hotel** | "pet limit 15 lb" and "add a sauna" go through it; undo works |
-| 3 | `build-feature` workflow: planner spec → 2–5 parts, each a coder run with a goal and budget (≤10 min, ~20 steps, targeted checks) → progress message per part → full checks once → reviewer → pause for approval (policy) → apply | Win-back completes in parts with visible progress, first update within 2 minutes |
-| 4 | Tester subagent + test-call gate: shared scenarios plus per-setting `scenarios()`, run on Danny's text agent with fake ResNexus and fake Stripe; gates and verdicts | A deliberately bad change fails the gate |
-| 5 | Demo script for the user: a runnable list of DOSS requests (and the expected file changes and `pnpm hotel` output) the user runs locally in Studio | The user can follow it end to end |
-| 6 | `HotelStore` interface (`FileStore` now): draft/published versions, history, rollback (replaces `.doss/backups`); Danny reads only published | Publish, rollback and history work |
-| 7 | No phone sync: `assistant-request` returns the whole assistant built from the published version, cached per version, with a fallback (check Vapi's docs for the response format; 7.5 s limit) | Tests prove a published change is in the next assistant-request reply with no sync, plus the fallback; the user confirms with a real call |
-| 8 | Versioned `_base` prompt; hotels pin `base_version`; canary rollout gated by test calls | Lakeside on v1 while the canary is on v2 |
+| ✅ | Phase 1: approval switch; DOSS is a supervisor; planner + four hotel editors (sop, settings, prompt, kb) that **propose** edits, and one atomic apply; researcher in the background | Built and live-checked |
+| 1 | Fix all 8 items in `PHASE1-REVIEW.md`. Main ones: proposals keyed by hotel, expiring and discardable; the hotel taken from the session context, never model arguments; apply writes exactly the previewed files; "waiting" vs "failed" | A test for each; the sauna live check |
+| 2 | Three request kinds plus **feature requests**: DOSS classifies requests; `feature_requests` store (`src/dextr-pms/feature-requests.ts`); `file_feature_request`; dextr MCP `list_feature_requests` / `group_feature_requests` / `set_feature_request_status`; coder and reviewer only in a Dextr session; `code_approval` default `dextr`; "Requested from the Dextr team" wording; offer shipped features to the hotels that asked | "pet limit 15 lb" = configuration; win-back = a feature request with no code started; sauna = content + facts |
+| 3 | **Fast path** + `change-hotel` workflow (propose → one apply to a draft → checks → test calls → pause only if off → publish → summary) + **each DOSS session bound to one hotel** | The 18 owner requests in `references/context` timed, simple ones on the fast path; hotel A's session can't touch hotel B |
+| 4 | **Test-call gate:** tester subagent; shared scenarios plus per-setting `scenarios()`, run on Danny's text agent with fakes; gates and verdicts | A deliberately bad change fails, a good one passes |
+| 4b | **KB by meaning:** embed KB answers and the SOP topics Danny may read (Mastra vector store, libsql); `search_knowledge_base` takes the caller's question; the title list leaves the prompt; re-embed on publish | Paraphrased questions find the right answer |
+| 4c | **Mostly generated prompt:** move configuration out of Lakeside's 8 `prompt*.md` into settings, facts and generated sections | The voice prompt is mainly generated; test calls pass |
+| 4d | **Import an owner's SOP document** into topics, values linked, unsupported parts under "Not live yet" or filed as feature requests; owner confirms each topic | Importing `references/Hotel_config_harrison.md` into a scratch hotel looks sensible |
+| 5 | **No phone sync:** `assistant-request` returns the whole assistant built from the hotel's config, cached per version, with a fallback (check Vapi's docs; 7.5 s limit) | Tests show a change in the next reply; the user confirms with a real call |
+| 6 | **Call-review agent:** scheduled workflow plus subagent reads each day's transcripts (untrusted data), finds Danny's mistakes, proposes content or configuration fixes or feature requests for the owner to approve | A report on the stored Lakeside calls; nothing changed without approval |
+| 7 | **Versions and rollback** (`HotelStore`, `FileStore` now): draft and published versions, history, rollback; Danny reads only published | Publish, rollback and history work |
+| 8 | **`build-feature` workflow for the Dextr team:** feature request → spec → parts (coder with goal and budget: ≤10 min, ~20 steps, targeted checks) → progress per part → full checks → reviewer → Dextr approves → apply → switch on for the hotels that asked | Win-back in parts, first progress within 2 minutes |
+| 9 | **Versioned base prompt** with a canary rollout gated by test calls | Lakeside on v1, canary on v2 |
+| 10 | **Demo script** for the user to run locally in Studio | The user can follow it end to end |
 
 **How to work through each phase:**
 1. Build it.
