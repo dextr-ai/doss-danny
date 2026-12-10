@@ -1,0 +1,29 @@
+{
+  "name": "fake-stripe",
+  "private": true,
+  "description": "A local, Stripe-compatible payments service (REST API, hosted checkout, signed webhooks) with an MCP server, for building and testing payment flows without a Stripe account.",
+  "type": "module",
+  "packageManager": "pnpm@10.28.1",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env --import tsx src/server.ts",
+    "mcp": "node --env-file-if-exists=.env --import tsx src/mcp.ts",
+    "test": "vitest run",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@hono/node-server": "2.1.11",
+    "@libsql/client": "0.18.0",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "hono": "4.13.22",
+    "qs": "6.17.1",
+    "tsx": "4.23.15",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "@types/qs": "6.15.1",
+    "stripe": "23.2.0",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

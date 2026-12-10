@@ -1,0 +1,50 @@
+{
+  "$comment": "MCP servers DOSS connects to (same shape as Claude Code's .mcp.json). ${ROOT} is the repo root; ${NAME} is read from the environment. A server gets only the env listed here. payments = the Stripe-compatible payment provider's MCP (today the local fake-stripe project next to this repo; Stripe's own MCP server later).",
+  "mcpServers": {
+    "resnexus": {
+      "command": "${ROOT}/node_modules/.bin/tsx",
+      "args": [
+        "${ROOT}/src/mcp/serve.ts",
+        "resnexus"
+      ],
+      "env": {
+        "DEXTR_ROOT": "${ROOT}",
+        "RESNEXUS_USERNAME": "${RESNEXUS_USERNAME}",
+        "RESNEXUS_PASSWORD": "${RESNEXUS_PASSWORD}",
+        "DANNY_DB_URL": "${DANNY_DB_URL}"
+      }
+    },
+    "dextr": {
+      "command": "${ROOT}/node_modules/.bin/tsx",
+      "args": [
+        "${ROOT}/src/mcp/serve.ts",
+        "dextr"
+      ],
+      "env": {
+        "DEXTR_ROOT": "${ROOT}",
+        "DANNY_DB_URL": "${DANNY_DB_URL}"
+      }
+    },
+    "stack": {
+      "command": "${ROOT}/node_modules/.bin/tsx",
+      "args": [
+        "${ROOT}/src/mcp/serve.ts",
+        "stack"
+      ],
+      "env": {
+        "DEXTR_ROOT": "${ROOT}",
+        "DOSS_CODE_APPROVAL": "${DOSS_CODE_APPROVAL}"
+      }
+    },
+    "payments": {
+      "command": "${ROOT}/../fake-stripe/node_modules/.bin/tsx",
+      "args": [
+        "${ROOT}/../fake-stripe/src/mcp.ts"
+      ],
+      "env": {
+        "FAKE_STRIPE_URL": "${STRIPE_API_BASE}",
+        "FAKE_STRIPE_SECRET_KEY": "${STRIPE_API_KEY}"
+      }
+    }
+  }
+}

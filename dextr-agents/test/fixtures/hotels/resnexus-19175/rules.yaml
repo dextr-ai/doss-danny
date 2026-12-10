@@ -1,0 +1,119 @@
+# Structured rules the tools enforce. Per-room changes go in "overrides" (unit_groups = ResNexus unit group IDs).
+# Room types: 11547 Pull Through Sites (RV), 11548 Small Cabin, 11549 Suite, 11550 Standard King Room.
+pets:
+  base: { allowed: false }
+  overrides:
+    - unit_groups: [11549, 11550]
+      allowed: true
+      max_per_room: 2
+      fee: { amount: 50, per: pet_per_night }
+      note: Pet-friendly rooms
+    - unit_groups: [11547]
+      allowed: true
+      max_per_room: 3
+      fee: { amount: 0, per: stay }
+      note: RV sites, pets free
+deposit:
+  tiers:
+    - { min_nights: 1, type: percentage, value: 50 }
+cancellation:
+  base:
+    deadline_days: 7
+    fee: 35
+    text: "Cancel at least {{rules.cancellation.base.deadline_days}} days before arrival for a refund less a ${{rules.cancellation.base.fee}} per room processing fee. With less notice the full reservation is charged."
+  # Refund by how far ahead the guest cancels (Danny works this out from today's date).
+  tiers:
+    - { min_days_before: 30, outcome: refund, fee: 35 }
+    - { min_days_before: 7, outcome: credit }
+    - { min_days_before: 0, outcome: none }
+min_stay:
+  default_nights: 1
+  below_minimum: take_message
+  ranges:
+    - { from: "2026-12-24", to: "2026-12-31", nights: 2, note: Holiday week }
+  weekdays:
+    - { days: [fri], nights: 2, below_minimum: refuse }
+closures: []
+booking_window: { max_days_ahead: 365, beyond: take_message }
+escalation:
+  group_booking: { rooms_over: 5, action: transfer }
+  situations:
+    - { when: "Wedding blocks or event room blocks", action: transfer }
+    - { when: "Changing or cancelling a booking made on a website or an OTA such as Expedia or Booking.com", action: take_message }
+events: []
+blocklist: []
+same_day_booking:
+  allowed: true
+  cutoff_time: "20:00"
+  after_cutoff: take_message
+length_of_stay_discount:
+  rules:
+    - { min_nights: 7, percent: 15 }
+    - { min_nights: 4, max_nights: 6, percent: 10, unit_groups: [11549, 11550] }
+catalog:
+  items:
+    - id: early-checkin
+      name: Early check-in
+      kind: add_on
+      description: Check in from {{facts.checkin.early_checkin_time}} instead of the usual window, if the room is ready.
+      price: 35
+      price_unit: each
+      how_to_buy: request
+    - id: late-checkout
+      name: Late check-out
+      kind: add_on
+      description: Stay until {{facts.checkin.late_checkout_time}} on departure day.
+      price: 35
+      price_unit: each
+      how_to_buy: request
+    - id: firepit-kit
+      name: Lakeside firepit kit
+      kind: add_on
+      description: Firewood, kindling and s'mores for one evening at the lakeside firepit.
+      price: 25
+      price_unit: each
+      inventory: 4
+      inventory_per: night
+      unit_groups: [11547, 11548]
+      how_to_buy: request
+    - id: gift-card-100
+      name: Gift card
+      kind: gift_card
+      description: A gift card for a future stay.
+      price: 100
+      price_unit: each
+      how_to_buy: take_message
+occupancy:
+  children_allowed: true
+  child_age_max: 12
+alternative_dates:
+  within_days: 30
+  max_suggestions: 3
+price_quoting:
+  style: base_plus_taxes
+promotions:
+  - id: holiday-gift-cards
+    name: Holiday gift card sale
+    from: "2026-11-23"
+    to: "2026-12-24"
+    description: Gift cards for a future stay, bought online or through the team
+    tiers:
+      - { until: "2026-11-30", percent: 25, code: BLACKFRIDAY25 }
+      - { until: "2026-12-24", percent: 15, code: HOLIDAY15 }
+    url: availabilityexchange.com/gift-cards
+    max_amount: 1000
+    mention: proactively
+reservation_lookup:
+  methods: [caller_id, last4, confirmation]
+  verify_last_name: unless_caller_id
+reservation_changes:
+  modify: self_service
+  cancel: self_service
+transfer:
+  enabled: true
+  situations:
+    - { id: gift_cards, when: "Buying a gift card or help with a gift card" }
+    - { id: group_booking, when: "Booking more rooms than can be booked by phone, or a wedding or event block" }
+  rules:
+    - { start: "09:00", end: "18:00", phone: "+13854039348" }
+  blackout_dates: ["2026-12-25"]

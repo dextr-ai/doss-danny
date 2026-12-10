@@ -1,0 +1,97 @@
+# Every changeable value for Lakeside, written once. Prompt sections and KB use {{facts.<path>}}.
+# SAMPLE CONTENT: Lakeside is the ResNexus sandbox property; these details are realistic examples for testing.
+property:
+  address: 185 E 200 N, Salem, UT 84653
+  lake_acres: 7
+  waterfall_feet: 50
+  elevation_feet: 4,600
+  website: availabilityexchange.com
+  town: Salem, Utah
+  setting: a private spring-fed lake at the foot of the Wasatch Mountains, with a waterfall that spills into the lake
+  office: the Lodge House by the main gate
+contact:
+  public_phone: 385-218-2637
+  email: support@resnexus.com
+staff_hours:
+  office: "8:00 AM to 8:00 PM"
+  after_hours: text the front desk number; the on-call host answers urgent issues overnight
+checkin:
+  window: "2:00 PM - 6:00 PM"
+  checkout_time: "11:00 AM"
+  late_arrival_after: "6:00 PM"
+  late_arrival_process: a door code is texted to the number on the booking by 5:00 PM on arrival day
+  key_return: leave keys on the kitchen counter, or in the drop box at the Lodge House
+  early_checkin_time: "12:00 PM"
+  late_checkout_time: "1:00 PM"
+pets:
+  weight_limit_lbs: 10
+  relief_area: the grass strip behind the RV loop
+rv:
+  max_length_feet: 50
+  hookups: 50-amp electric, water and sewer at every site
+  dump_station: by the RV loop entrance
+payments:
+  scheduled_deposit_pct: 25
+  scheduled_days_before: 7
+  cards: Visa, Mastercard, American Express and Discover
+  balance_due: at check-in
+cancellation:
+  whole_house_notice_days: 30
+amenities:
+  hot_tub_hours: "9:00 AM to 10:00 PM"
+  fire_pit: a shared lakeside fire pit with Adirondack chairs, lit every evening from dusk until 10:00 PM in season
+  laundry: a coin-free guest laundry in the Lodge House, open during office hours
+  grills: two gas grills on the lakeside deck
+  ev_charging: two Level 2 chargers in the main lot, first come first served, free for guests
+  in_room: coffee maker, mini fridge, microwave, hair dryer, iron, and toiletries
+wifi:
+  network: Lakeside-Guest
+  password: waterfall2026
+  coverage: in every room and the Lodge House; the RV loop has a weaker signal near the far sites
+lake:
+  kayaks: 6
+  paddleboards: 4
+  equipment_hours: "8:00 AM to 7:00 PM"
+  equipment_checkout: at the Lodge House, free for guests, life jackets included
+  swimming: allowed from the beach area only, no lifeguard on duty
+  fishing: catch and release only, Utah fishing license required
+breakfast:
+  hours: "7:30 AM to 9:30 AM"
+  where: the Lodge House
+  what: a self-serve continental breakfast with pastries, fruit, yogurt, cereal, coffee and tea
+  restaurant: there is no restaurant on site
+housekeeping:
+  service: rooms are refreshed every other day on stays of 3 nights or more
+  towels: fresh towels anytime from the Lodge House
+  trash: bins by each building; please bag all trash
+house_rules:
+  quiet_hours: "10:00 PM to 7:00 AM"
+  smoking_fee: 250
+  smoking: No smoking or vaping indoors or on decks; there is a designated smoking area by the parking lot
+  fires: campfires only in the lakeside fire pit; no fires at RV sites or cabins
+  visitors: day visitors must check in at the Lodge House and leave by 10:00 PM
+accessibility:
+  accessible_room: the Standard King Room, on the ground floor with a step-free entrance and grab bars
+  paths: paved paths link the parking lot, the Lodge House and the Standard King Room; lake paths are gravel
+  service_animals: Service animals are welcome everywhere and are never charged pet fees
+location:
+  reference_point: Salem Pond in Salem, Utah; the lodge is three blocks north and two blocks east of the pond
+  minutes_to_salem_pond: 3
+  nearest_city: Provo
+  minutes_to_city: 25
+  airport: Salt Lake City International Airport
+  minutes_to_airport: 60
+  from_i15: From I-15, take exit 254 for Spanish Fork, then UT-198 south into Salem
+local:
+  hiking: Payson Canyon and the Mount Nebo Scenic Byway, about 20 minutes away
+  town_eats: cafes and diners in Salem and Spanish Fork, 5 to 10 minutes by car
+  groceries: a full grocery store in Spanish Fork, about 10 minutes away
+  winter: skiing at Sundance Resort, about an hour away
+groups:
+  events: weddings, reunions and retreats are arranged by the team
+rooms:
+  suite: two queen beds, a sitting area with a sofa bed, a kitchenette and a private deck facing the waterfall
+  standard_king: one king bed, a desk and a walk-in shower, on the ground floor facing the lake
+  small_cabin: one queen bed in a rustic one-room cabin with a porch, a mini fridge and a shared bathhouse a short walk away
+  rv_site: pull-through gravel pads with picnic tables and fire rings removed for safety
+  bathhouse: the bathhouse by the cabins has hot showers and is cleaned twice a day

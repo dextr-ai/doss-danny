@@ -1,0 +1,32 @@
+# What each capability is provided by, for hotels on ResNexus (Availability Exchange, OTA connection).
+#   by: resnexus   -> a ResNexus AE endpoint (api) does it
+#   by: dextr_pms  -> ResNexus has no API for it, so Dextr PMS does it (catalog in rules.yaml, records in Dextr's DB)
+#   by: none       -> nobody does it yet; Danny must take a message instead
+# Danny's tools declare what they need (requires_pms in src/danny/tools.ts); `pnpm check` refuses a tool
+# that needs a capability provided by none.
+# Source: pms/resnexus/api-reference.md (sections 2 and 7).
+provider: resnexus
+capabilities:
+  property_info:       { by: resnexus, api: getbusinesses }
+  policies_text:       { by: resnexus, api: getpolicies, note: free text only; structured policies live in rules.yaml }
+  rooms_info:          { by: resnexus, api: getunitgroups }
+  units_info:          { by: resnexus, api: getunits }
+  availability:        { by: resnexus, api: getAllAvailability }
+  nightly_availability: { by: resnexus, api: getavailability }
+  rates:               { by: resnexus, api: getrates }
+  calendar:            { by: resnexus, api: getcalendar, note: nightly price, inventory and min stay per date range }
+  quote:               { by: resnexus, api: getquote }
+  booking_link:        { by: resnexus, api: getbookinglink }
+  create_reservation:  { by: resnexus, api: addreservation }
+  modify_reservation:  { by: resnexus, api: modifyreservation, note: only reservations Dextr created (by external_id) }
+  cancel_reservation:  { by: resnexus, api: cancelreservation, note: only reservations Dextr created; no refund amount returned }
+  find_reservation:    { by: dextr_pms, note: getreservation is Revenue-Management only (401 for OTA); Dextr PMS keeps the ledger of bookings Danny made }
+  pet_fees:            { by: dextr_pms, note: no pet count or fee lines on ResNexus bookings; Dextr PMS records the charge, a staff job says to add it in ResNexus, and it is paid by link or at the property (setting payments) }
+  add_ons:             { by: dextr_pms, note: early check-in, late check-out, firepits and similar; catalog in rules.yaml (catalog), orders and staff jobs in Dextr PMS, paid by link or at the property }
+  retail_gift_cards:   { by: dextr_pms, note: ResNexus has retail and gift certificates but no API for them; catalog items of kind gift_card, paid by link, then a staff job to issue the card in ResNexus }
+  event_seats:         { by: dextr_pms, note: limited or unlimited seats for hotel events }
+  offers_promos:       { by: dextr_pms, note: promo codes and rate plans can't be sent to ResNexus; offers live in Dextr PMS and are applied in Dextr's own pricing }
+  set_rates:           { by: none, note: setrates is Revenue-Management only }
+  door_codes:          { by: none, note: needs RemoteLock or scraping the front desk; not built }
+  payments:            { by: dextr_pms, note: payment links from Dextr's Stripe-compatible provider (setting payments); ResNexus only takes cards with addreservation under a PCI attestation, which Dextr doesn't use }
+  staff_tasks:         { by: dextr_pms, note: jobs for the team for whatever ResNexus can't take by API (setting staff_tasks); DOSS lists and closes them }

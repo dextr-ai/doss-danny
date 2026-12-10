@@ -1,0 +1,116 @@
+We need to integrate Cloudbeds PMS with our system. We have already integrated with Stayntouch, Hostaway, Resnexus PMS systems.
+Cloudbeds LLM-friendly documentation can be accessed in the cloudbeds_llm.md file.
+We need capabilities for availability, rates, booking creation, cancellation. Update and multi-room reservation can be handled later.
+
+Our flow:
+Customer calls/texts the AI booking agent. 
+The agent makes API calls to the backend, which is the current project.
+Customer's requirements can be availability and price check, single-room booking creation, cancellation.
+
+Relevant Cloudbeds APIs:
+1. Rooms (unit groups) general info: 
+curl --location 'https://hotels.cloudbeds.com/api/v1.3/getRooms?propertyIDs=320454' \
+--header 'Authorization: Bearer ' \
+--header 'Cookie: acessa_session_enabled=1; csrf_accessa_cookie=090ecc3976df4267a2a27a3948b73c19'
+{"success":true,"data":[{"propertyID":"320454","rooms":[{"roomID":"674377-0","roomName":"DQ(1)","roomDescription":"","maxGuests":2,"isPrivate":true,"isVirtual":false,"roomBlocked":false,"roomTypeID":"674377","roomTypeName":"Deluxe Queen","roomTypeNameShort":"DQ"},{"roomID":"674377-1","roomName":"DQ(2)","roomDescription":"","maxGuests":2,"isPrivate":true,"isVirtual":false,"roomBlocked":false,"roomTypeID":"674377","roomTypeName":"Deluxe Queen","roomTypeNameShort":"DQ"},{"roomID":"674377-2","roomName":"DQ(3)","roomDescription":"","maxGuests":2,"isPrivate":true,"isVirtual":false,"roomBlocked":false,"roomTypeID":"674377","roomTypeName":"Deluxe Queen","roomTypeNameShort":"DQ"},{"roomID":"674377-3","roomName":"DQ(4)","roomDescription":"","maxGuests":2,"isPrivate":true,"isVirtual":false,"roomBlocked":false,"roomTypeID":"674377","roomTypeName":"Deluxe Queen","roomTypeNameShort":"DQ"},{"roomID":"674377-4","roomName":"DQ(5)","roomDescription":"","maxGuests":2,"isPrivate":true,"isVirtual":false,"roomBlocked":false,"roomTypeID":"674377","roomTypeName":"Deluxe Queen","roomTypeNameShort":"DQ"},{"roomID":"674377-5","roomName":"DQ(6)","roomDescription":"","maxGuests":2,"isPrivate":true,"isVirtual":false,"roomBlocked":false,"roomTypeID":"674377","roomTypeName":"Deluxe Queen","roomTypeNameShort":"DQ"},{"roomID":"674377-6","roomName":"DQ(7)","roomDescription":"","maxGuests":2,"isPrivate":true,"isVirtual":false,"roomBlocked":false,"roomTypeID":"674377","roomTypeName":"Deluxe Queen","roomTypeNameShort":"DQ"},{"roomID":"674377-7","roomName":"DQ(8)","roomDescription":"","maxGuests":2,"isPrivate":true,"isVirtual":false,"roomBlocked":false,"roomTypeID":"674377","roomTypeName":"Deluxe Queen","roomTypeNameShort":"DQ"},{"roomID":"674377-8","roomName":"DQ(9)","roomDescription":"","maxGuests":2,"isPrivate":true,"isVirtual":false,"roomBlocked":false,"roomTypeID":"674377","roomTypeName":"Deluxe Queen","roomTypeNameShort":"DQ"},{"roomID":"674377-9","roomName":"DQ(10)","roomDescription":"","maxGuests":2,"isPrivate":true,"isVirtual":false,"roomBlocked":false,"roomTypeID":"674377","roomTypeName":"Deluxe Queen","roomTypeNameShort":"DQ"},{"roomID":"674378-0","roomName":"DK(1)","roomDescription":"","maxGuests":2,"isPrivate":true,"isVirtual":false,"roomBlocked":false,"roomTypeID":"674378","roomTypeName":"Deluxe King","roomTypeNameShort":"DK"},{"roomID":"674378-1","roomName":"DK(2)","roomDescription":"","maxGuests":2,"isPrivate":true,"isVirtual":false,"roomBlocked":false,"roomTypeID":"674378","roomTypeName":"Deluxe King","roomTypeNameShort":"DK"},{"roomID":"674378-2","roomName":"DK(3)","roomDescription":"","maxGuests":2,"isPrivate":true,"isVirtual":false,"roomBlocked":false,"roomTypeID":"674378","roomTypeName":"Deluxe King","roomTypeNameShort":"DK"},{"roomID":"674378-3","roomName":"DK(4)","roomDescription":"","maxGuests":2,"isPrivate":true,"isVirtual":false,"roomBlocked":false,"roomTypeID":"674378","roomTypeName":"Deluxe King","roomTypeNameShort":"DK"},{"roomID":"674378-4","roomName":"DK(5)","roomDescription":"","maxGuests":2,"isPrivate":true,"isVirtual":false,"roomBlocked":false,"roomTypeID":"674378","roomTypeName":"Deluxe King","roomTypeNameShort":"DK"},{"roomID":"674378-5","roomName":"DK(6)","roomDescription":"","maxGuests":2,"isPrivate":true,"isVirtual":false,"roomBlocked":false,"roomTypeID":"674378","roomTypeName":"Deluxe King","roomTypeNameShort":"DK"},{"roomID":"674378-6","roomName":"DK(7)","roomDescription":"","maxGuests":2,"isPrivate":true,"isVirtual":false,"roomBlocked":false,"roomTypeID":"674378","roomTypeName":"Deluxe King","roomTypeNameShort":"DK"},{"roomID":"674378-7","roomName":"DK(8)","roomDescription":"","maxGuests":2,"isPrivate":true,"isVirtual":false,"roomBlocked":false,"roomTypeID":"674378","roomTypeName":"Deluxe King","roomTypeNameShort":"DK"},{"roomID":"674378-8","roomName":"DK(9)","roomDescription":"","maxGuests":2,"isPrivate":true,"isVirtual":false,"roomBlocked":false,"roomTypeID":"674378","roomTypeName":"Deluxe King","roomTypeNameShort":"DK"},{"roomID":"674378-9","roomName":"DK(10)","roomDescription":"","maxGuests":2,"isPrivate":true,"isVirtual":false,"roomBlocked":false,"roomTypeID":"674378","roomTypeName":"Deluxe King","roomTypeNameShort":"DK"}]}],"count":20,"total":20}
+
+2. Availability
+curl --location 'https://hotels.cloudbeds.com/api/v1.3/getRoomTypes?propertyIDs=320454&startDate=2026-04-25&endDate=2026-04-27&adults=2&children=0' \
+--header 'Authorization: Bearer ' \
+--header 'Cookie: acessa_session_enabled=1; csrf_accessa_cookie=dc56334ac9bacd091d8e09e878dcda7d'
+{"success":true,"data":[{"roomTypeID":"674377","propertyID":"320454","roomTypeName":"Deluxe Queen","roomTypeNameShort":"DQ","roomTypeDescription":"This bright and modern room with custom furniture, desk, and two queen size beds features a cable flat-screen TV and a minifridge.","isPrivate":true,"maxGuests":2,"adultsIncluded":2,"childrenIncluded":0,"roomTypePhotos":["https://h-img2.cloudbeds.com/uploads/320454/demo_room1_featured~~69c6748296d30.jpg","https://h-img3.cloudbeds.com/uploads/320454/demo_room2~~69c67482b4d54.jpg","https://h-img3.cloudbeds.com/uploads/320454/demo_room3~~69c67482d0551.jpg","https://h-img2.cloudbeds.com/uploads/320454/demo_room4~~69c67482ed081.jpg"],"roomTypeFeatures":["Hairdryer","Wireless internet (WiFi)"],"roomsAvailable":8,"roomRate":338,"roomTypeUnits":10},{"roomTypeID":"674378","propertyID":"320454","roomTypeName":"Deluxe King","roomTypeNameShort":"DK","roomTypeDescription":"This bright and modern room with custom furniture, desk, and king size bed features a cable flat-screen TV and a minifridge.","isPrivate":true,"maxGuests":2,"adultsIncluded":2,"childrenIncluded":0,"roomTypePhotos":["https://h-img3.cloudbeds.com/uploads/320454/demo_room1_featured~~69c674859486a.jpg","https://h-img3.cloudbeds.com/uploads/320454/demo_room2~~69c67485c585d.jpg","https://h-img2.cloudbeds.com/uploads/320454/demo_room3~~69c67485e0f71.jpg","https://h-img1.cloudbeds.com/uploads/320454/demo_room4~~69c6748617d3d.jpg"],"roomTypeFeatures":["Hairdryer","Wireless internet (WiFi)"],"roomsAvailable":10,"roomRate":338,"roomTypeUnits":10}],"count":2,"total":2}
+
+3. Quote for each room type
+curl --location 'https://hotels.cloudbeds.com/api/v1.3/getRate?roomTypeID=674377&startDate=2026-04-25&endDate=2026-04-27&adults=2&children=0&propertyID=320454&detailedRates=true' \
+--header 'Authorization: Bearer ' \
+--header 'Cookie: acessa_session_enabled=1; csrf_accessa_cookie=dc56334ac9bacd091d8e09e878dcda7d'
+{"success":true,"data":{"rateID":"3074692","roomRate":"338.00","totalRate":"338.00","roomsAvailable":"8","isDerived":false,"roomRateDetailed":[{"date":"2026-04-25","rate":"179.00","totalRate":"179.00","roomsAvailable":"8","closedToArrival":false,"closedToDeparture":false,"minLos":"1","maxLos":"0"},{"date":"2026-04-26","rate":"159.00","totalRate":"159.00","roomsAvailable":"10","closedToArrival":false,"closedToDeparture":false,"minLos":"1","maxLos":"0"}]}}
+
+4. Reservation creation (ignore multi-room for now)
+curl --location 'https://hotels.cloudbeds.com/api/v1.3/postReservation' \
+--header 'Authorization: Bearer ' \
+--header 'Cookie: acessa_session_enabled=1; csrf_accessa_cookie=090ecc3976df4267a2a27a3948b73c19' \
+--form 'startDate="2026-04-25"' \
+--form 'endDate="2026-04-27"' \
+--form 'guestFirstName="Hashrin"' \
+--form 'guestLastName="CP"' \
+--form 'guestCountry="US"' \
+--form 'guestZip="90001"' \
+--form 'guestEmail="hashrin@dextr.ai"' \
+--form 'rooms[0][roomTypeID]="674377"' \
+--form 'rooms[0][quantity]="1"' \
+--form 'adults[0][roomTypeID]="674377"' \
+--form 'adults[0][quantity]="2"' \
+--form 'children[0][roomTypeID]="674377"' \
+--form 'children[0][quantity]="0"' \
+--form 'paymentMethod="credit"' \
+--form 'cardToken="cus_ULsFSlER897d32"' \
+--form 'paymentAuthorizationCode="ch_3TNAUfIEzZdNejJw04XaqRom"'
+
+{"success":true,"reservationID":"8017391793991","status":"confirmed","guestID":"172683607","guestFirstName":"Hashrin","guestLastName":"CP","guestGender":"N/A","guestEmail":"hashrin@dextr.ai","startDate":"2026-04-25","endDate":"2026-04-27","dateCreated":"2026-04-13 13:34:52","grandTotal":371.8,"unassigned":[{"subReservationID":"8017391793991","roomTypeName":"Deluxe Queen","roomTypeID":"674377","adults":2,"children":0,"dailyRates":[{"date":"2026-04-25","rate":179,"base_rate":179},{"date":"2026-04-26","rate":159,"base_rate":159}],"roomTotal":338}]}
+cardToken: customer property of payment_intent.succeeded stripe event.
+paymentAuthorizationCode: latest_charge property of payment_intent.succeeded stripe event.
+
+5. Reservation modification (ignore for now)
+
+6. Reservation cancellation
+curl --location --request PUT 'https://hotels.cloudbeds.com/api/v1.3/putReservation' \
+--header 'Content-Type: application/x-www-form-urlencoded' \
+--header 'Authorization: Bearer ' \
+--header 'Cookie: acessa_session_enabled=1; csrf_accessa_cookie=090ecc3976df4267a2a27a3948b73c19' \
+--data-urlencode 'propertyID=320454' \
+--data-urlencode 'reservationID=8017391793991' \
+--data-urlencode 'status=canceled'
+{"success":true,"data":{"propertyID":"320454","guestName":"Hashrin CP","guestEmail":"hashrin@dextr.ai","isAnonymized":false,"guestList":{"172683607":{"guestID":"172683607","guestFirstName":"Hashrin","guestLastName":"CP","guestGender":"N/A","guestEmail":"hashrin@dextr.ai","guestPhone":"","guestCellPhone":"","guestCountry":"US","guestAddress":"","guestAddress2":"","guestCity":"","guestZip":"90001","guestState":"","guestStatus":"cancelled","guestBirthdate":"","guestDocumentType":"","guestDocumentNumber":"","guestDocumentIssueDate":"","guestDocumentIssuingCountry":"","guestDocumentExpirationDate":"","assignedRoom":false,"roomTypeName":"Deluxe Queen","isMainGuest":true,"isAnonymized":false,"taxID":"","companyTaxID":"","companyName":"","customFields":[],"unassignedRooms":[{"reservationRoomID":"223445475","roomTypeID":"674377","roomTypeName":"Deluxe Queen","roomTypeIsVirtual":false,"subReservationID":"8017391793991"}],"rooms":[]}},"reservationID":"8017391793991","dateCreated":"2026-04-13 13:34:52","dateModified":"2026-04-20 13:18:32","source":"Website/Booking Engine","sourceID":"s-1","thirdPartyIdentifier":"","status":"canceled","total":0,"balance":-185.9,"balanceDetailed":{"suggestedDeposit":"185.90","subTotal":0,"additionalItems":0,"taxesFees":0,"grandTotal":0,"paid":185.9},"assigned":[],"unassigned":[{"reservationRoomID":"223445475","roomTypeName":"Deluxe Queen","roomTypeNameShort":"DQ","roomTypeIsVirtual":false,"roomTypeID":"674377","subReservationID":"8017391793991","startDate":"2026-04-25","endDate":"2026-04-27","adults":"2","children":"0","dailyRates":[{"date":"2026-04-25","rate":179},{"date":"2026-04-26","rate":159}],"roomTotal":"338.00","marketName":"Retail","marketCode":"RTL"}],"cardsOnFile":[],"customFields":[],"startDate":"2026-04-25","endDate":"2026-04-27","allotmentBlockCode":null,"orderId":"","origin":"","cancellation":{"source":"api","canceled_by":"Dextr AI Partner Account","canceled_by_id":"196623333716953","canceled_by_type":"user","origin":"Dextr API Key","by_employee":false}}}
+
+7. Record payment in Cloudbeds: any Stripe payment collected must be recorded via postPayment.
+Triggers:
+* payment_intent.succeeded — initial booking deposit
+* invoice_payment.paid    — recurring autocharge
+* manual_charge action    — manually triggered charge
+
+Step 1 — Get Stripe payment method details using the payment_method ID from the payment intent:
+curl https://api.stripe.com/v1/payment_methods/{{PAYMENT_METHOD_ID}} \
+-u "sk_...:" \
+-H "Stripe-Version: 2026-04-22.preview"
+Sample response: {"card":{"brand":"visa","funding":"credit","last4":"4242",...},...}
+
+Step 2 — Fetch the property's accepted payment methods from Cloudbeds to resolve the correct `type` and `cardType`:
+curl --location 'https://api.cloudbeds.com/api/v1.3/getPaymentMethods' \
+--header 'Authorization: Bearer cbat_...'
+Sample response: {"success":true,"data":{"methods":[{"method":"credit","code":"cards","cardTypes":[{"cardCode":"visa",...},{"cardCode":"master",...}]},{"method":"debit","code":"check"},{"method":"other","code":"other"},...]}}
+
+Mapping rules:
+* Stripe card.funding === "credit"  → Cloudbeds type = "credit",  include cardType (mapped brand)
+* Stripe card.funding === "debit"   → Cloudbeds type = "debit",   no cardType
+* Anything else                     → Cloudbeds type = "other",   no cardType
+* If the desired method is not supported by the property → fall back to "other"
+* cardType brand mapping: visa→"visa", mastercard→"master", amex→"amex", discover→"Discover", diners→"diners", unionpay→"union_pay"
+
+Important: Before using type="other", verify the property has the "other" method in getPaymentMethods.
+If it is absent, create it first using postCustomPaymentMethod:
+curl --location 'https://api.cloudbeds.com/api/v1.3/postCustomPaymentMethod' \
+--header 'Content-Type: application/x-www-form-urlencoded' \
+--header 'Authorization: Bearer cbat_...' \
+--data-urlencode 'propertyID=<propertyID>' \
+--data-urlencode 'method=other' \
+--data-urlencode 'methodName=other'
+This call should be made once (lazily, at the time "other" is first needed) and its result cached/logged.
+If the creation also fails, log the error and skip the postPayment call rather than blocking the flow.
+
+Step 3 — Record the payment in Cloudbeds:
+curl --location 'https://api.cloudbeds.com/api/v1.3/postPayment' \
+--header 'Authorization: Bearer cbat_...' \
+--form 'propertyID="320454"' \
+--form 'reservationID="8017391793991"' \
+--form 'type="credit"' \
+--form 'amount="185.9"' \
+--form 'description="Payment for booking <booking_id>"' \
+--form 'cardType="<type of card>"'   // only included when type=credit
+This step is non-blocking — errors are logged but do not fail the overall webhook flow.
+
+Notes:
+* Refer the implementations of resnexus, hostaway to get an idea. The flow is quite similar since they too use stripe. especially hostaway.
+* roomreservationservice should call the new reservationService.ts file of cloudbeds.
+* use interfaces instead of "any" wherever possible. only if not possible, any/unknown is fine.
+* Don't make any change to the interface types of ipmsservice.

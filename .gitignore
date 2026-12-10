@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+!.env.example
+data/
+.doss/
+.mastra/
+dist/
+*.log
+*.db
+*.db-*
+.DS_Store
+dextr-agents/scripts/live-check/runs/

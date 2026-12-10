@@ -1,0 +1,19 @@
+{
+  "name": "check_booking_date",
+  "description": "Checks whether a guest can book the venue on a date (and time). Call it only AFTER you have told the guest the full date you worked out (weekday, month and day, plus the time if given) and the guest has confirmed it. Call it again for every other date or time the guest asks about, after confirming that one too. It only checks; it does not book.",
+  "http": {
+    "method": "POST",
+    "url": "https://daisy-voice-svc.dextr.ai/agent-tools/date-check",
+    "headers": { "x-api-key": "<DAISY API key>", "Content-Type": "application/json" },
+    "fixed_body": { "sheet_url": "<availability_sheet_url from the hotel's Daisy configuration>" }
+  },
+  "parameters": {
+    "type": "object",
+    "required": ["date"],
+    "properties": {
+      "date": { "type": "string", "description": "The date the guest wants as YYYY-MM-DD, worked out from today's date." },
+      "time": { "type": "string", "description": "The time the guest wants as HH:MM (24-hour), if they said one." },
+      "day_of_week_said": { "type": "string", "description": "The weekday the guest said (e.g. \"Saturday\"), if they named one." }
+    }
+  }
+}

@@ -1,0 +1,601 @@
+{
+ "_source": "The Marlo (Cloudbeds property 29996358426752), read-only prod reads: getAvailableRoomTypes 2026-11-17..2026-11-19 for 2 adults (Nov 9), getTaxesAndFees and getItems (Nov 11). Trimmed to the fields Daisy reads; no guest data.",
+ "_note": "The saved getAvailableRoomTypes was fetched without detailedRates, so each row's 2-night roomRate is split evenly into roomRateDetailed; totals are as Cloudbeds returned them. A Dec 12-14 read returned no rows (count 0).",
+ "getAvailableRoomTypes": {
+  "success": true,
+  "data": [
+   {
+    "propertyID": "29996358426752",
+    "propertyCurrency": {
+     "currencyCode": "USD",
+     "currencySymbol": "$",
+     "currencyPosition": "before"
+    },
+    "propertyRooms": [
+     {
+      "roomTypeID": "77471000662212",
+      "roomTypeName": "Skagen Sol King",
+      "roomTypeNameShort": "KIN",
+      "maxGuests": "2",
+      "adultsIncluded": "2",
+      "childrenIncluded": 0,
+      "roomsAvailable": 2,
+      "roomRate": 238,
+      "roomRateID": "77471000662220",
+      "ratePlanNamePublic": "default",
+      "roomRateDetailed": [
+       {
+        "date": "2026-11-17",
+        "rate": 119.0
+       },
+       {
+        "date": "2026-11-18",
+        "rate": 119.0
+       }
+      ]
+     },
+     {
+      "roomTypeID": "77471000662212",
+      "roomTypeName": "Skagen Sol King",
+      "roomTypeNameShort": "KIN",
+      "maxGuests": "2",
+      "adultsIncluded": "2",
+      "childrenIncluded": 0,
+      "roomsAvailable": 2,
+      "roomRate": 190.4,
+      "roomRateID": "82409659637943",
+      "ratePlanNamePublic": "Book Now, Pay Now  - Non Refundable",
+      "roomRateDetailed": [
+       {
+        "date": "2026-11-17",
+        "rate": 95.2
+       },
+       {
+        "date": "2026-11-18",
+        "rate": 95.2
+       }
+      ]
+     },
+     {
+      "roomTypeID": "77471000662212",
+      "roomTypeName": "Skagen Sol King",
+      "roomTypeNameShort": "KIN",
+      "maxGuests": "2",
+      "adultsIncluded": "2",
+      "childrenIncluded": 0,
+      "roomsAvailable": 2,
+      "roomRate": 214.2,
+      "roomRateID": "86415584592019",
+      "ratePlanNamePublic": "Book Direct",
+      "roomRateDetailed": [
+       {
+        "date": "2026-11-17",
+        "rate": 107.1
+       },
+       {
+        "date": "2026-11-18",
+        "rate": 107.1
+       }
+      ]
+     },
+     {
+      "roomTypeID": "77471000662212",
+      "roomTypeName": "Skagen Sol King",
+      "roomTypeNameShort": "KIN",
+      "maxGuests": "2",
+      "adultsIncluded": "2",
+      "childrenIncluded": 0,
+      "roomsAvailable": 2,
+      "roomRate": 576,
+      "roomRateID": "272810371719296",
+      "ratePlanNamePublic": "Wine Country Trail Ride",
+      "roomRateDetailed": [
+       {
+        "date": "2026-11-17",
+        "rate": 288.0
+       },
+       {
+        "date": "2026-11-18",
+        "rate": 288.0
+       }
+      ]
+     },
+     {
+      "roomTypeID": "77459280396466",
+      "roomTypeName": "Haven Grove King",
+      "roomTypeNameShort": "GAR",
+      "maxGuests": "2",
+      "adultsIncluded": "2",
+      "childrenIncluded": 0,
+      "roomsAvailable": 1,
+      "roomRate": 258,
+      "roomRateID": "77459280396472",
+      "ratePlanNamePublic": "default",
+      "roomRateDetailed": [
+       {
+        "date": "2026-11-17",
+        "rate": 129.0
+       },
+       {
+        "date": "2026-11-18",
+        "rate": 129.0
+       }
+      ]
+     },
+     {
+      "roomTypeID": "77459280396466",
+      "roomTypeName": "Haven Grove King",
+      "roomTypeNameShort": "GAR",
+      "maxGuests": "2",
+      "adultsIncluded": "2",
+      "childrenIncluded": 0,
+      "roomsAvailable": 1,
+      "roomRate": 206.4,
+      "roomRateID": "82409659637941",
+      "ratePlanNamePublic": "Book Now, Pay Now  - Non Refundable",
+      "roomRateDetailed": [
+       {
+        "date": "2026-11-17",
+        "rate": 103.2
+       },
+       {
+        "date": "2026-11-18",
+        "rate": 103.2
+       }
+      ]
+     },
+     {
+      "roomTypeID": "77459280396466",
+      "roomTypeName": "Haven Grove King",
+      "roomTypeNameShort": "GAR",
+      "maxGuests": "2",
+      "adultsIncluded": "2",
+      "childrenIncluded": 0,
+      "roomsAvailable": 1,
+      "roomRate": 232.2,
+      "roomRateID": "86415584592017",
+      "ratePlanNamePublic": "Book Direct",
+      "roomRateDetailed": [
+       {
+        "date": "2026-11-17",
+        "rate": 116.1
+       },
+       {
+        "date": "2026-11-18",
+        "rate": 116.1
+       }
+      ]
+     },
+     {
+      "roomTypeID": "77459280396466",
+      "roomTypeName": "Haven Grove King",
+      "roomTypeNameShort": "GAR",
+      "maxGuests": "2",
+      "adultsIncluded": "2",
+      "childrenIncluded": 0,
+      "roomsAvailable": 1,
+      "roomRate": 596,
+      "roomRateID": "272810371780736",
+      "ratePlanNamePublic": "Wine Country Trail Ride",
+      "roomRateDetailed": [
+       {
+        "date": "2026-11-17",
+        "rate": 298.0
+       },
+       {
+        "date": "2026-11-18",
+        "rate": 298.0
+       }
+      ]
+     },
+     {
+      "roomTypeID": "60070463615116",
+      "roomTypeName": "Nordic Courtyard Queens",
+      "roomTypeNameShort": "SDQ",
+      "maxGuests": "4",
+      "adultsIncluded": "4",
+      "childrenIncluded": 0,
+      "roomsAvailable": 3,
+      "roomRate": 298,
+      "roomRateID": "60070463615118",
+      "ratePlanNamePublic": "default",
+      "roomRateDetailed": [
+       {
+        "date": "2026-11-17",
+        "rate": 149.0
+       },
+       {
+        "date": "2026-11-18",
+        "rate": 149.0
+       }
+      ]
+     },
+     {
+      "roomTypeID": "60070463615116",
+      "roomTypeName": "Nordic Courtyard Queens",
+      "roomTypeNameShort": "SDQ",
+      "maxGuests": "4",
+      "adultsIncluded": "4",
+      "childrenIncluded": 0,
+      "roomsAvailable": 3,
+      "roomRate": 238.4,
+      "roomRateID": "64997243080857",
+      "ratePlanNamePublic": "Book Now, Pay Now  - Non Refundable",
+      "roomRateDetailed": [
+       {
+        "date": "2026-11-17",
+        "rate": 119.2
+       },
+       {
+        "date": "2026-11-18",
+        "rate": 119.2
+       }
+      ]
+     },
+     {
+      "roomTypeID": "60070463615116",
+      "roomTypeName": "Nordic Courtyard Queens",
+      "roomTypeNameShort": "SDQ",
+      "maxGuests": "4",
+      "adultsIncluded": "4",
+      "childrenIncluded": 0,
+      "roomsAvailable": 3,
+      "roomRate": 268.2,
+      "roomRateID": "73951576916192",
+      "ratePlanNamePublic": "Book Direct",
+      "roomRateDetailed": [
+       {
+        "date": "2026-11-17",
+        "rate": 134.1
+       },
+       {
+        "date": "2026-11-18",
+        "rate": 134.1
+       }
+      ]
+     },
+     {
+      "roomTypeID": "60070463615116",
+      "roomTypeName": "Nordic Courtyard Queens",
+      "roomTypeNameShort": "SDQ",
+      "maxGuests": "4",
+      "adultsIncluded": "4",
+      "childrenIncluded": 0,
+      "roomsAvailable": 3,
+      "roomRate": 636,
+      "roomRateID": "272810371809408",
+      "ratePlanNamePublic": "Wine Country Trail Ride",
+      "roomRateDetailed": [
+       {
+        "date": "2026-11-17",
+        "rate": 318.0
+       },
+       {
+        "date": "2026-11-18",
+        "rate": 318.0
+       }
+      ]
+     },
+     {
+      "roomTypeID": "77467350036633",
+      "roomTypeName": "Hygge Courtyard",
+      "roomTypeNameShort": "CKS",
+      "maxGuests": "2",
+      "adultsIncluded": "2",
+      "childrenIncluded": 0,
+      "roomsAvailable": 3,
+      "roomRate": 258,
+      "roomRateID": "77467350036638",
+      "ratePlanNamePublic": "default",
+      "roomRateDetailed": [
+       {
+        "date": "2026-11-17",
+        "rate": 129.0
+       },
+       {
+        "date": "2026-11-18",
+        "rate": 129.0
+       }
+      ]
+     },
+     {
+      "roomTypeID": "77467350036633",
+      "roomTypeName": "Hygge Courtyard",
+      "roomTypeNameShort": "CKS",
+      "maxGuests": "2",
+      "adultsIncluded": "2",
+      "childrenIncluded": 0,
+      "roomsAvailable": 3,
+      "roomRate": 206.4,
+      "roomRateID": "82409659637942",
+      "ratePlanNamePublic": "Book Now, Pay Now  - Non Refundable",
+      "roomRateDetailed": [
+       {
+        "date": "2026-11-17",
+        "rate": 103.2
+       },
+       {
+        "date": "2026-11-18",
+        "rate": 103.2
+       }
+      ]
+     },
+     {
+      "roomTypeID": "77467350036633",
+      "roomTypeName": "Hygge Courtyard",
+      "roomTypeNameShort": "CKS",
+      "maxGuests": "2",
+      "adultsIncluded": "2",
+      "childrenIncluded": 0,
+      "roomsAvailable": 3,
+      "roomRate": 232.2,
+      "roomRateID": "86415584592018",
+      "ratePlanNamePublic": "Book Direct",
+      "roomRateDetailed": [
+       {
+        "date": "2026-11-17",
+        "rate": 116.1
+       },
+       {
+        "date": "2026-11-18",
+        "rate": 116.1
+       }
+      ]
+     },
+     {
+      "roomTypeID": "77467350036633",
+      "roomTypeName": "Hygge Courtyard",
+      "roomTypeNameShort": "CKS",
+      "maxGuests": "2",
+      "adultsIncluded": "2",
+      "childrenIncluded": 0,
+      "roomsAvailable": 3,
+      "roomRate": 596,
+      "roomRateID": "272810371833984",
+      "ratePlanNamePublic": "Wine Country Trail Ride",
+      "roomRateDetailed": [
+       {
+        "date": "2026-11-17",
+        "rate": 298.0
+       },
+       {
+        "date": "2026-11-18",
+        "rate": 298.0
+       }
+      ]
+     },
+     {
+      "roomTypeID": "77428604625024",
+      "roomTypeName": "Skal Sanctuary King",
+      "roomTypeNameShort": "SUI",
+      "maxGuests": "2",
+      "adultsIncluded": "2",
+      "childrenIncluded": 0,
+      "roomsAvailable": 2,
+      "roomRate": 310,
+      "roomRateID": "77428604625027",
+      "ratePlanNamePublic": "default",
+      "roomRateDetailed": [
+       {
+        "date": "2026-11-17",
+        "rate": 155.0
+       },
+       {
+        "date": "2026-11-18",
+        "rate": 155.0
+       }
+      ]
+     },
+     {
+      "roomTypeID": "77428604625024",
+      "roomTypeName": "Skal Sanctuary King",
+      "roomTypeNameShort": "SUI",
+      "maxGuests": "2",
+      "adultsIncluded": "2",
+      "childrenIncluded": 0,
+      "roomsAvailable": 2,
+      "roomRate": 248,
+      "roomRateID": "82409659637940",
+      "ratePlanNamePublic": "Book Now, Pay Now  - Non Refundable",
+      "roomRateDetailed": [
+       {
+        "date": "2026-11-17",
+        "rate": 124.0
+       },
+       {
+        "date": "2026-11-18",
+        "rate": 124.0
+       }
+      ]
+     },
+     {
+      "roomTypeID": "77428604625024",
+      "roomTypeName": "Skal Sanctuary King",
+      "roomTypeNameShort": "SUI",
+      "maxGuests": "2",
+      "adultsIncluded": "2",
+      "childrenIncluded": 0,
+      "roomsAvailable": 2,
+      "roomRate": 279,
+      "roomRateID": "86415584592016",
+      "ratePlanNamePublic": "Book Direct",
+      "roomRateDetailed": [
+       {
+        "date": "2026-11-17",
+        "rate": 139.5
+       },
+       {
+        "date": "2026-11-18",
+        "rate": 139.5
+       }
+      ]
+     },
+     {
+      "roomTypeID": "77428604625024",
+      "roomTypeName": "Skal Sanctuary King",
+      "roomTypeNameShort": "SUI",
+      "maxGuests": "2",
+      "adultsIncluded": "2",
+      "childrenIncluded": 0,
+      "roomsAvailable": 2,
+      "roomRate": 648,
+      "roomRateID": "272810371887232",
+      "ratePlanNamePublic": "Wine Country Trail Ride",
+      "roomRateDetailed": [
+       {
+        "date": "2026-11-17",
+        "rate": 324.0
+       },
+       {
+        "date": "2026-11-18",
+        "rate": 324.0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "roomCount": 20,
+  "count": 1,
+  "total": 1
+ },
+ "getAvailableRoomTypesSoldOut": {
+  "success": true,
+  "data": [],
+  "count": 0,
+  "total": 0
+ },
+ "getTaxesAndFees": {
+  "success": true,
+  "data": [
+   {
+    "name": "Sales Tax",
+    "code": "Sales Tax",
+    "amount": 8.75,
+    "amountAdult": null,
+    "amountChild": null,
+    "amountRateBased": [],
+    "amountType": "percentage",
+    "inclusiveOrExclusive": "exclusive",
+    "isDeleted": false,
+    "type": "fee",
+    "availableFor": [
+     "product"
+    ],
+    "isRoomTypeRestricted": false,
+    "roomTypes": [],
+    "feeID": "82726646763699",
+    "dateRanges": []
+   },
+   {
+    "name": "Service Fee",
+    "code": "",
+    "amount": 10,
+    "amountAdult": null,
+    "amountChild": null,
+    "amountRateBased": [],
+    "amountType": "fixed",
+    "inclusiveOrExclusive": "exclusive",
+    "isDeleted": false,
+    "type": "fee",
+    "availableFor": [
+     "rate"
+    ],
+    "isRoomTypeRestricted": false,
+    "roomTypes": [],
+    "feeID": "195645528252589",
+    "dateRanges": [
+     {
+      "range": "2025-01-01/2026-02-03",
+      "amount": 10
+     },
+     {
+      "range": "2026-02-04",
+      "amount": 15
+     }
+    ]
+   },
+   {
+    "name": "Tourism Improvement",
+    "code": "",
+    "amount": 3,
+    "amountAdult": null,
+    "amountChild": null,
+    "amountRateBased": [],
+    "amountType": "fixed",
+    "inclusiveOrExclusive": "exclusive",
+    "isDeleted": false,
+    "type": "tax",
+    "kind": null,
+    "availableFor": [
+     "rate"
+    ],
+    "isRoomTypeRestricted": false,
+    "roomTypes": [],
+    "feesCharged": [],
+    "taxesCharged": [],
+    "taxID": "60493576868041",
+    "dateRanges": []
+   },
+   {
+    "name": "*Lodging Tax 2024",
+    "code": "",
+    "amount": 12,
+    "amountAdult": null,
+    "amountChild": null,
+    "amountRateBased": [],
+    "amountType": "percentage",
+    "inclusiveOrExclusive": "exclusive",
+    "isDeleted": false,
+    "type": "tax",
+    "kind": null,
+    "availableFor": [
+     "rate"
+    ],
+    "isRoomTypeRestricted": false,
+    "roomTypes": [],
+    "feesCharged": [],
+    "taxesCharged": [],
+    "taxID": "65422617657495",
+    "dateRanges": []
+   },
+   {
+    "name": "Lodging Tax",
+    "code": "Lodging Tax",
+    "amount": 14,
+    "amountAdult": null,
+    "amountChild": null,
+    "amountRateBased": [],
+    "amountType": "percentage",
+    "inclusiveOrExclusive": "exclusive",
+    "isDeleted": false,
+    "type": "tax",
+    "kind": null,
+    "availableFor": [
+     "product",
+     "rate",
+     "fee"
+    ],
+    "isRoomTypeRestricted": false,
+    "roomTypes": [],
+    "feesCharged": [
+     "195645528252589"
+    ],
+    "taxesCharged": [],
+    "taxID": "136255231660283",
+    "dateRanges": []
+   }
+  ]
+ },
+ "petFeeItem": {
+  "itemID": "60954694586509",
+  "itemType": "product",
+  "sku": "112481",
+  "itemCode": "Pet",
+  "name": "Paw Pass",
+  "categoryID": "60951697551510",
+  "categoryName": "Pet Fee",
+  "price": 45,
+  "grandTotal": 51.3
+ }
+}

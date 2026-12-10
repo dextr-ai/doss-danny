@@ -1,0 +1,16 @@
+# Which of Danny's tools are on, per channel (voice = phone agent, text = SMS/chat agent).
+# Tool schemas and behaviour live in src/danny/tools.ts; `description` here overrides what the model sees.
+get_rooms_info: { channels: [voice, text], filler: "One moment, let me look at our rooms..." }
+check_availability: { channels: [voice, text], filler: "Let me check what we have for those dates..." }
+create_reservation: { channels: [voice, text], filler: "Perfect, let me get that booked for you. This takes a few seconds..." }
+search_knowledge_base: { channels: [voice, text] }
+get_events: { channels: [voice, text] }
+take_message: { channels: [voice, text] }
+find_reservation: { channels: [voice, text], filler: "One moment while I pull that up..." }
+modify_reservation: { channels: [voice, text], filler: "Let me make that change for you..." }
+cancel_reservation: { channels: [voice, text], filler: "One moment..." }
+transfer_to_manager: { channels: [voice] }
+list_extras: { channels: [voice, text] }
+request_extra: { channels: [voice, text] }
+check_payment: { channels: [voice, text], filler: Let me check that payment... }
+resend_payment_link: { channels: [voice, text], filler: I'll send that link again... }

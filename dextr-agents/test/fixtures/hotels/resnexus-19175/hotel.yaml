@@ -1,0 +1,25 @@
+# ResNexus certification sandbox. Safe for test bookings.
+slug: resnexus-19175
+name: Lakeside Waterfall Lodge
+timezone: America/Denver
+rooms:
+  "11547": Pull Through Sites
+  "11548": Small Cabin
+  "11549": Suite
+  "11550": Standard King Room
+pms:
+  provider: resnexus
+  business_id: "19175"
+  write_enabled: true
+voice:
+  agent_name: Danny
+  first_message: "Hello, this is Lakeside Waterfall Lodge, Danny speaking on a recorded line. How can I help you?"
+  lookup_filler: "Gimme a sec..."
+  keyterms: [Lakeside, Waterfall, Suite, Standard King Room, Small Cabin, Pull Through, Salem]
+vapi:
+  assistant_id: f881256f-1b1f-41fb-bf6d-ac05eec76653  # was "Riley"; repurposed as the Danny sandbox
+  # Test line: +1 385-403-9348 (Vapi id 75aa5888-7491-40bb-bc56-c37780c32b1d), routed via assistant-request to /vapi/resnexus-19175/events
+personalization:
+  enabled: true
+  greet_by_name: true
+  retention_days: 365

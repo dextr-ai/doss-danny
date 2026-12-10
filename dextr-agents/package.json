@@ -1,0 +1,44 @@
+{
+  "name": "dextr-agents",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "danny": "mastra dev --dir src/danny/mastra",
+    "doss": "mastra dev --root \"$PWD/src/doss\" --dir \"$PWD/src/doss/mastra\" --env \"$PWD/.env\"",
+    "check": "node --env-file-if-exists=.env --import tsx src/scripts/check.ts",
+    "vapi:sync": "node --env-file=.env --import tsx src/scripts/vapi-sync.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "vapi:route-number": "node --env-file=.env --import tsx src/scripts/vapi-route-number.ts",
+    "doss:build": "mastra build --root \"$PWD/src/doss\" --dir \"$PWD/src/doss/mastra\"",
+    "danny:build": "mastra build --dir src/danny/mastra",
+    "sop:confirm": "node --import tsx src/scripts/sop-confirm.ts",
+    "hotel": "node --import tsx src/scripts/show.ts",
+    "baml:generate": "baml-cli generate --from baml_src"
+  },
+  "dependencies": {
+    "@boundaryml/baml": "0.226.3",
+    "@libsql/client": "0.18.0",
+    "@mastra/core": "1.88.0",
+    "@mastra/libsql": "1.34.0",
+    "@mastra/loggers": "1.3.12",
+    "@mastra/mcp": "2.13.0",
+    "@mastra/memory": "1.43.0",
+    "@mastra/observability": "^1.24.4",
+    "dotenv": "^18.0.10",
+    "hono": "4.13.24",
+    "stripe": "23.2.0",
+    "yaml": "^2.9.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "mastra": "1.42.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

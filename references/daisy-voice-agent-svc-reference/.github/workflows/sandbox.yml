@@ -1,0 +1,17 @@
+name: Sandbox
+
+# Redeploys this branch to every sandbox that runs it (chosen with sandbox-deploy in dextr-infra).
+# Does nothing for branches no sandbox uses. The AWS role comes from this repo's "sandbox"
+# environment (secret AWS_ROLE_ARN_SANDBOX).
+on:
+  push:
+    branches-ignore: [main, master]
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  sandbox:
+    uses: dextr-ai/dextr-infra/.github/workflows/sandbox-branch-updated.yml@main
+    secrets: inherit
